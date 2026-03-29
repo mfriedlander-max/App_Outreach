@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cold Email AI — Personalized Outreach to Anyone
 
-## Getting Started
+AI-powered tool that helps you send hyper-personalized cold emails to important, hard-to-reach people. Type a name or describe who you want to reach, and the product finds their email, researches them, and drafts a personalized email — all in under 30 seconds.
 
-First, run the development server:
+## Quick Start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The app works in demo mode with realistic mock data.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Connecting Real Services
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See [SETUP.md](./SETUP.md) for step-by-step instructions to connect Supabase, Google OAuth, Anthropic, Skrapp.io, and Stripe.
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Frontend:** Next.js 16 (React 19) + Tailwind CSS v4
+- **Backend:** Next.js API Routes
+- **Database:** Supabase (Postgres)
+- **Auth:** Google OAuth via Supabase Auth
+- **AI:** Claude Haiku 4.5 (drafting) + Claude Sonnet 4.6 (discovery)
+- **Email Finding:** Skrapp.io API
+- **Email Sending:** Gmail API via OAuth
+- **Payments:** Stripe
+- **Open Tracking:** 1x1 pixel endpoint
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├── app/              # Next.js pages and API routes
+│   ├── (auth)/       # Login page
+│   ├── (app)/        # Authenticated app pages
+│   ├── (marketing)/  # Landing page
+│   └── api/          # API routes
+├── components/       # React components
+├── lib/              # Business logic
+│   ├── ai/           # Claude API integration
+│   ├── integrations/ # Skrapp, Gmail, Stripe
+│   ├── services/     # Core services
+│   ├── mock-data/    # Demo mode data
+│   └── supabase/     # Database client
+├── hooks/            # Custom React hooks
+└── types/            # TypeScript types
+```
